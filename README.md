@@ -1,73 +1,68 @@
-# React + TypeScript + Vite
+# Planej.ai
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## O que o projeto faz
 
-Currently, two official plugins are available:
+O Planej.ai é uma aplicação de planejamento financeiro. A pessoa informa sua renda, seus gastos, suas dívidas e uma meta financeira. Ao final, a aplicação calcula quanto deve ser economizado por mês e gera um diagnóstico personalizado usando a API do Google Gemini.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Como executar a aplicação
 
-## React Compiler
+É necessário ter Node.js e pnpm instalados.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Instale as dependências:
 
-## Expanding the ESLint configuration
+   ```bash
+   pnpm install
+   ```
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. Crie o arquivo `.env.local` na raiz do projeto e informe sua chave da Gemini:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+   ```env
+   VITE_GEMINI_API_KEY=sua_chave_aqui
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. Inicie o servidor de desenvolvimento:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+   ```bash
+   pnpm dev
+   ```
+
+4. Abra o endereço mostrado pelo Vite, normalmente `http://localhost:5173`.
+
+## Tecnologias usadas
+
+- React 19 com TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Google Gemini API
+- Lucide React para os ícones
+- LocalStorage para salvar as simulações
+- ESLint e Prettier para qualidade e formatação do código
+
+## Melhoria implementada
+
+O fluxo de insights da Gemini foi conectado à página de resultados. O card agora busca a análise, mostra um carregamento enquanto aguarda a resposta e exibe uma opção de tentar novamente quando ocorre um erro.
+
+Também foi adicionado suporte a respostas JSON da Gemini, tratamento de respostas inválidas e novas tentativas automáticas para erros temporários da API. O arquivo de ambiente foi ajustado para `.env.local`, que é reconhecido pelo Vite.
+
+## Como testar o fluxo principal
+
+1. Execute `pnpm dev`.
+2. Na tela inicial, preencha renda mensal, custos fixos, dívidas, nome da meta, custo da meta e prazo.
+3. Clique em **Gerar simulação**.
+4. Na página de resultados, confira os cards com os cálculos financeiros.
+5. Aguarde o card **Insight Financeiro Personalizado** carregar a análise da Gemini.
+6. Para validar os checks do projeto, execute:
+
+   ```bash
+   pnpm lint
+   pnpm build
+   ```
+
+## O que aprendi durante o desafio
+
+Aprendi a organizar um fluxo completo em React, passando dados do formulário para a página de resultados e persistindo simulações no LocalStorage. Também aprendi a integrar uma API de inteligência artificial, solicitar respostas em JSON, tratar falhas de rede e criar estados de carregamento, erro e nova tentativa para melhorar a experiência da pessoa usuária.
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```

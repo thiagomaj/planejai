@@ -1,13 +1,13 @@
-import { getInsight, type InsightData } from "@/services/aiServices"
-import { useCallback, useEffect, useRef, useState } from "react"
-import { useSimulationStorage } from "./useSimulationStorage"
-import { buildAIPrompt } from "@/Data/aiPrompt"
-import type { SimulationRecord } from "@/Data/Simulation"
+import { buildAIPrompt } from '@/Data/aiPrompt'
+import type { SimulationRecord } from '@/Data/Simulation'
+import { getInsight, type InsightData } from '@/services/aiServices'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useSimulationStorage } from './useSimulationStorage'
 
 export const useInsight = (id: string) => {
   const isRequestPending = useRef(false)
   const { getFormData, updateSimulation } = useSimulationStorage()
-  const [insight, setInsight] = useState<InsightData | null>(() =>{
+  const [insight, setInsight] = useState<InsightData | null>(() => {
     const simulation = getFormData(id)
 
     if (simulation?.insight) {
@@ -18,7 +18,6 @@ export const useInsight = (id: string) => {
   })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
-
 
   const fetchInsight = useCallback(
     async (simulationId: string) => {
@@ -49,7 +48,7 @@ export const useInsight = (id: string) => {
         setIsLoading(false)
       }
     },
-    [getFormData],
+    [getFormData, updateSimulation],
   )
 
   useEffect(() => {
@@ -66,7 +65,7 @@ export const useInsight = (id: string) => {
 
       setInsight(data)
     })
-  }, [id, insight, isLoading, fetchInsight])
+  }, [id, insight, isLoading, error, fetchInsight])
 
   return { insight, isLoading, error, fetchInsight }
 }
